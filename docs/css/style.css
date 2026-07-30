@@ -1,0 +1,127 @@
+/* スイングレッスンPWA — ダーク基調・iPhone縦持ち前提 */
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel2: #273449;
+  --text: #e2e8f0;
+  --sub: #94a3b8;
+  --accent: #34d399;
+  --danger: #f87171;
+  --tabbar-h: 56px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--bg); color: var(--text); }
+body {
+  font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  border-bottom: 1px solid #1e293b;
+}
+#topbar h1 { font-size: 17px; font-weight: 700; }
+
+#view {
+  padding: 12px 12px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
+  max-width: 640px; margin: 0 auto;
+}
+
+#tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+  display: flex;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #1e293b;
+  padding-bottom: env(safe-area-inset-bottom);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+}
+#tabbar a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; color: var(--sub); text-decoration: none; font-size: 11px;
+}
+#tabbar a.active { color: var(--accent); }
+.tab-icon { font-size: 18px; line-height: 1; }
+
+/* カード(レッスン一覧) */
+.card {
+  display: block; background: var(--panel); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 10px; text-decoration: none; color: var(--text);
+}
+.card-date { font-weight: 700; font-size: 15px; }
+.card-theme { color: var(--sub); font-size: 13px; margin-top: 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-meta { color: var(--accent); font-size: 12px; margin-top: 4px; }
+
+/* 動画 */
+video { width: 100%; border-radius: 10px; background: #000; display: block; }
+.player-box video { max-height: 52vh; }
+
+/* クリップ切替チップ */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.chip {
+  min-width: 40px; padding: 7px 12px; border-radius: 999px; border: 1px solid #334155;
+  background: var(--panel); color: var(--text); font-size: 14px;
+}
+.chip.active { background: var(--accent); border-color: var(--accent); color: #052e22; font-weight: 700; }
+
+/* コーチメモ */
+.notes h2 {
+  font-size: 13px; color: var(--accent); margin: 14px 0 4px;
+  border-left: 3px solid var(--accent); padding-left: 8px;
+}
+.notes p { white-space: pre-wrap; color: var(--text); font-size: 14px; }
+
+/* 前後レッスン */
+.pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; }
+.pager .btn { font-size: 12px; }
+
+/* ドリル */
+.drill { margin-bottom: 8px; }
+.drill-title {
+  display: block; width: 100%; text-align: left; background: var(--panel); color: var(--text);
+  border: none; border-radius: 10px; padding: 12px 14px; font-size: 14px;
+}
+.drill-player { margin-top: 8px; }
+
+/* 比較 */
+.cmp-slot { margin-bottom: 10px; }
+.cmp-selects { display: flex; gap: 8px; margin-bottom: 6px; }
+.cmp-selects select {
+  flex: 1; min-width: 0; background: var(--panel); color: var(--text);
+  border: 1px solid #334155; border-radius: 8px; padding: 8px; font-size: 13px;
+}
+.cmp-video video { max-height: 34vh; }
+.cmp-video:empty { min-height: 60px; background: var(--panel); border-radius: 10px; }
+.cmp-nudge { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cmp-nudge span { color: var(--sub); font-size: 12px; }
+.cmp-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.cmp-rates { display: flex; gap: 6px; margin-left: auto; }
+.rate.active { background: var(--accent); color: #052e22; border-color: var(--accent); font-weight: 700; }
+
+/* ボタン */
+.btn {
+  display: inline-block; background: var(--panel2); color: var(--text);
+  border: 1px solid #334155; border-radius: 10px; padding: 10px 14px;
+  font-size: 14px; text-decoration: none; text-align: center;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #052e22; font-weight: 700; }
+.btn.danger { color: var(--danger); border-color: #7f1d1d; }
+.btn.sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+.btn:disabled { opacity: 0.4; }
+
+/* 設定・空状態 */
+.settings h2 { font-size: 13px; color: var(--accent); margin: 16px 0 6px; }
+.settings input {
+  width: 100%; background: var(--panel); color: var(--text);
+  border: 1px solid #334155; border-radius: 10px; padding: 10px 12px;
+  font-size: 13px; margin-bottom: 8px;
+}
+.settings .btn { margin: 4px 6px 4px 0; }
+.hint { color: var(--sub); font-size: 12px; margin-top: 8px; }
+.empty { text-align: center; padding: 48px 16px; color: var(--sub); }
+.empty .btn { margin-top: 12px; }

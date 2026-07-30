@@ -1,0 +1,6 @@
+data/
+publish_config.json
+# 会員ID・lessonId対応表を含むためローカル専用(コミット禁止)
+tools/build_manifest.py
+.DS_Store
+__pycache__/
